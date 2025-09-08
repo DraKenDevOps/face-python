@@ -1,0 +1,20 @@
+services:
+  facepython:
+    image: facepython:${TAG}
+    # build:
+    #   context: .
+    #   dockerfile: ./Dockerfile
+    ports:
+      - ${PORT}:${PORT}
+    network_mode: bridge
+    environment:
+      - MODE=${MODE}
+      - SERVICE_NAME=${SERVICE_NAME}
+      - HOST=${HOST}
+      - PORT=${PORT}
+      - BASE_PATH=${BASE_PATH}
+      - TZ=${TZ}
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./static:/app/static      
