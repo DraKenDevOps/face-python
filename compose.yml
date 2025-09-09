@@ -1,14 +1,13 @@
 services:
   facepython:
     image: facepython:${TAG}
-    # build:
-    #   context: .
-    #   dockerfile: ./Dockerfile
     ports:
       - ${PORT}:${PORT}
     network_mode: bridge
     environment:
       - MODE=${MODE}
+      - FLASK_APP=${FLASK_APP}
+      - FLASK_ENV=${MODE}
       - SERVICE_NAME=${SERVICE_NAME}
       - HOST=${HOST}
       - PORT=${PORT}
